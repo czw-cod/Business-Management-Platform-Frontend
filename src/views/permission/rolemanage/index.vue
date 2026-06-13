@@ -24,8 +24,8 @@
     >
       <el-table-column type="selection" align="center" width="60px" />
       <el-table-column label="ID" prop="id" width="160px" align="center" />
-      <el-table-column label="角色名称" prop="roleName" />
-      <el-table-column label="此角色员工数量" prop="employeeNum" width="160px" align="center" />
+      <el-table-column label="角色名称" prop="rolename" />
+      <el-table-column label="此角色员工数量" prop="employeenum" width="160px" align="center" />
       <el-table-column label="操作" width="320px" align="center">
         <template #="{ row }">
           <el-button type="primary" size="small" icon="Search" @click="viewUsers(row)">
@@ -152,7 +152,7 @@ const getRoleList = async() => {
     const result:any=await reqrolelist({currentPage:pageForm.currentPage,pageSize:pageForm.pageSize})
     if(result.code==200) {
       roleList.value=result.data.records
-      total.value=result.data.total
+      total.value=Number(result.data.total)
     }
     else ElMessage.error('获取角色列表失败！') 
   } catch (error) {
@@ -180,7 +180,7 @@ const addRole=async()=>{
 
 // 查看员工
 const viewUsers = async(row: any) => {
-  viewRoleName.value = row.roleName
+  viewRoleName.value = row.rolename
   viewDialogVisible.value = true
   try {
     const result:any=await reqroleusers(viewRoleName.value)
@@ -197,13 +197,13 @@ const viewUsers = async(row: any) => {
 
 // 分配员工
 const assignUser = async(row: any) => {
-  assignRoleName.value = row.roleName
+  assignRoleName.value = row.rolename
   assignDialogVisible.value = true
   try {
-    const result:any=await reqallemployee(row.roleName)
+    const result:any=await reqallemployee(row.rolename)
     if(result.code==200){
       assignUserList.value=result.data.records
-      assignRoleName.value=row.roleName
+      assignRoleName.value=row.rolename
     }
     else{
       ElMessage.error(result.message)
@@ -263,9 +263,8 @@ const deleteRole = async(row: any) => {
 //批量删除角色
 const roleSelectionChange=(selection:any[])=>{
     roleIds.value=selection.map((item)=>{ return item.id})
-    roleNames.value=selection.map((item)=>{ return item.roleName})
+    roleNames.value=selection.map((item)=>{ return item.rolename})
 }
-
 const batchRemoveRole=()=>{
      ElMessageBox.confirm("确定删除已勾选的角色吗？","警告",{
       confirmButtonText:"确定",

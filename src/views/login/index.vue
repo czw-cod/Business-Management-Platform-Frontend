@@ -23,33 +23,42 @@
     
 <script setup lang='ts'>
     import { User,Lock} from '@element-plus/icons-vue';
-    import {ref,reactive} from 'vue';
+    import { ref, reactive } from 'vue';
+    import type { FormInstance } from 'element-plus'
     import userstore from '../../store/userstore';
     import { useRouter } from "vue-router";
     import { gettoken } from '../../utils/toktime';
-    const login_Form=reactive({username:'',password:''})
-    const validatorusername=(value:any,callback:any)=>{
-        if(value.length>=3&&value.length<=10)  callback()
-        else callback('用户名长度须大于等于3且小于等于10')
+    const login_Form = reactive({ username: '', password: '' })
+    const validatorusername = (_rules: any, value: string, callback: any) => {
+        if (value.length >= 3 && value.length <= 10) callback()
+        else callback(new Error('用户名长度须大于等于3且小于等于10'))
     }
-    const validatorpassword=(value:any,callback:any)=>{
-        if(value.length>=3&&value.length<=10)  callback()
-        else callback('用户名长度须大于等于3且小于等于10')
+    const validatorpassword = (_rules: any, value: string, callback: any) => {
+        if (value.length >= 3 && value.length <= 10) callback()
+        else callback(new Error('密码长度须大于等于3且小于等于10'))
     }
-    const rules=reactive({
-          username:[{trigger:'blur',validator:validatorusername}],
-          password:[{trigger:'blur',validator:validatorpassword}]
-    })
-    const loginForm=ref()
-    const router=useRouter()
-    const login=async()=>{
-        await loginForm.value.validate()
-        await userstore().userLogin(login_Form)
-        const token=gettoken()
-        if(token){
-            router.replace({
-                path:'/layout'
-            })
+    const rules = {
+        username: [
+            { required: true, message: '用户名不能为空', trigger: 'blur' },
+            { validator: validatorusername, trigger: 'blur' }
+        ],
+        password: [
+            { required: true, message: '密码不能为空', trigger: 'blur' },
+            { validator: validatorpassword, trigger: 'blur' }
+        ]
+    }
+    const loginForm = ref<FormInstance>()
+    const router = useRouter()
+    const login = async () => {
+        try {
+            await loginForm.value!.validate()
+            await userstore().userLogin(login_Form)
+            const token = gettoken()
+            if (token) {
+                router.replace({ path: '/layout' })
+            }
+        } catch (error) {
+            console.log('表单验证失败')
         }
     }
 </script>

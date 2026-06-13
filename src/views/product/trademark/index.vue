@@ -9,12 +9,12 @@
       </el-table-column>
       <el-table-column label="品牌名称">
         <template #="{ row}">
-          {{ row.tmName }}
+          {{ row.tm_name }}
         </template>
       </el-table-column>
       <el-table-column label="品牌LOGO">
         <template #="{ row}">
-          <img :src="row.logoUrl" alt="" style="width: 120px" />
+          <img :src="row.logo_url" alt="" style="width: 120px" />
         </template>
       </el-table-column>
       <el-table-column label="品牌操作">
@@ -29,7 +29,7 @@
       v-model:page-size="limit"
       :page-sizes="[3, 5, 7, 9]"
       :background="true"
-      layout="prev, pager, next, jumper,->,total, sizes "
+      layout="prev, pager, next, jumper,->,total, sizes"
       :total="total"
       @change="gettrademark"
     >
@@ -38,7 +38,7 @@
   <el-dialog v-model="dialogFormVisible_add" title="添加品牌" width="500">
             <el-form :model="form" style="width: 80%;">
               <el-form-item label="品牌名称" label-width="80px">
-                <el-input v-model="form.tmName" autocomplete="off" />
+                <el-input v-model="form.tm_name" autocomplete="off" />
               </el-form-item>
               <el-form-item label="品牌LOGO" label-width="80px">
                 <el-upload
@@ -48,7 +48,7 @@
                     :show-file-list="true"   
                     :before-upload="beforeAvatarUpload"   
                 >
-                  <img v-if="form.logoUrl" :src="form.logoUrl" class="avatar" />
+                  <img v-if="form.logo_url" :src="form.logo_url" class="avatar" />
                   <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
                 </el-upload>
               </el-form-item>
@@ -64,7 +64,7 @@
     <el-dialog v-model="dialogFormVisible_edit" title="编辑品牌" width="500">
       <el-form style="width: 80%;">
           <el-form-item label="品牌名称" label-width="80px">
-             <el-input v-model="edit_form.tmName" autocomplete="off" ></el-input>
+             <el-input v-model="edit_form.tm_name" autocomplete="off" ></el-input>
           </el-form-item>
           <el-form-item label="品牌LOGO" label-width="80px">
             <el-upload
@@ -74,7 +74,7 @@
                     :show-file-list="true"   
                     :before-upload="beforeAvatarUpload"   
                 >
-                  <img v-if="edit_form.logoUrl" :src="edit_form.logoUrl" class="avatar" />
+                  <img v-if="edit_form.logo_url" :src="edit_form.logo_url" class="avatar" />
                   <el-icon v-else class="avatar-uploader-icon"><Plus /></el-icon>
                 </el-upload>
           </el-form-item>
@@ -104,20 +104,20 @@ const tabledata = ref<any>([]);
 const dialogFormVisible_add=ref<boolean>(false)
 const dialogFormVisible_edit=ref<boolean>(false)
 const form=reactive({
-   tmName:'',
-   logoUrl:''
+   tm_name:'',
+   logo_url:''
 })
 const edit_form=reactive({
   id:'',
-  tmName:'',
-  logoUrl:''
+  tm_name:'',
+  logo_url:''
 })
 //当分页器的选项变化时重新发请求拿数据
 const gettrademark = async () => {
   try {
     const result: any = await reqTrademark(curpage.value, limit.value);
     if (result.code == 200) {
-      total.value = result.data.total;
+      total.value = Number(result.data.total);
       tabledata.value = result.data.records;
     } 
     else return;
@@ -147,7 +147,7 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile:any) => {
 const addmark=async()=>{
   dialogFormVisible_add.value=false
   let imgid = Math.floor(Math.random() * 1000)
-  form.logoUrl = `https://picsum.photos/id/${imgid}/200/200`
+  form.logo_url = `https://picsum.photos/id/${imgid}/200/200`
   try {
     const result:any=await reqaddmark(form)
   if(result.code==200) ElMessage.success('添加成功！')
@@ -155,37 +155,37 @@ const addmark=async()=>{
   } catch (error) {
     console.log(error)
   }
-  form.tmName=''
-  form.logoUrl=''
+  form.tm_name=''
+  form.logo_url=''
 }
 //点击打开编辑对话框
 const editmark=(row:any)=>{
    edit_form.id=row.id
-   edit_form.tmName=row.tmName
-   edit_form.logoUrl=row.logoUrl
+   edit_form.tm_name=row.tm_name
+   edit_form.logo_url=row.logo_url
    dialogFormVisible_edit.value=true
 }
 //点击确认编辑mark（向reqeditmark发送请求）
 const reqeditmarkFunction=async()=>{
    dialogFormVisible_edit.value=false
    let imgid = Math.floor(Math.random() * 1000)
-   edit_form.logoUrl = `https://picsum.photos/id/${imgid}/200/200`
+   edit_form.logo_url = `https://picsum.photos/id/${imgid}/200/200`
    try {
-    const result:any=await reqeditmark({id:edit_form.id,tmName:edit_form.tmName,logoUrl:edit_form.logoUrl})
+    const result:any=await reqeditmark({id:edit_form.id,tm_name:edit_form.tm_name,logo_url:edit_form.logo_url})
    if(result.code==200){
     ElMessage.success('编辑成功！')
     gettrademark()
    }
    else{
-    ElMessage.error('编辑失败！')
+    ElMessage.error(result.message)
     return 
    }
    } catch (error) {
     console.log(error)
    }
    edit_form.id=''
-   edit_form.tmName=''
-   edit_form.logoUrl=''  
+   edit_form.tm_name=''
+   edit_form.logo_url=''  
 }
 //点击删除对应的mark（向reqremovemark发送请求）
 const removemarkFuncation=(row:any)=>{

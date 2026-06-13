@@ -1,11 +1,14 @@
-import { defineConfig,loadEnv } from 'vite'
+﻿import { defineConfig,loadEnv } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
 import path from 'path'
 
+
+
 export default defineConfig(({mode})=>{
   //获取各种环境下对应的变量
   const env=loadEnv(mode,process.cwd())
+
   return{ 
   plugins: [
     vue(),
@@ -23,14 +26,13 @@ export default defineConfig(({mode})=>{
   },
   server:{
     proxy:{
-      [env.VITE_APP_BASE_API]:{
+      [env.VITE_BASE_API]:{
         target:env.VITE_SERVE,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, '')
       }
     }
   }
- 
-
 }
 })
+

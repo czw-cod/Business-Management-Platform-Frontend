@@ -1,11 +1,11 @@
 export interface addmark{
-  tmName:string
-  logoUrl:string
+  tm_name:string
+  logo_url:string
 }
 
 export interface edit{
   id:number
-  tmName:string
-  logoUrl:string
+  tm_name:string
+  logo_url:string
 }
 

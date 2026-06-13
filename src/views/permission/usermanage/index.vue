@@ -34,7 +34,7 @@
       <el-table-column label="员工名称" prop="username" />
       <el-table-column label="员工姓名" prop="name" />
       <el-table-column label="手机号" prop="phone" width="150px" />
-      <el-table-column label="创建时间" prop="createTime" width="180px" />
+      <el-table-column label="创建时间" prop="create_time" width="180px" />
       <el-table-column label="操作" width="200px" align="center">
         <template #="{ row }">
           <el-button type="primary" size="small" icon="Edit" @click="openEditDialog(row)">
@@ -160,7 +160,7 @@ const getUserList = async () => {
       keyword.value
     );
     if (result.code === 200) {
-      total.value = result.data.total;
+      total.value = Number(result.data.total);
       userList.value = result.data.records;
     }
   } catch (error) {

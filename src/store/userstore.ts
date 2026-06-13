@@ -1,4 +1,4 @@
-import { defineStore } from "pinia";
+﻿import { defineStore } from "pinia";
 import { reqLogin} from "../api/user";
 import { settoken } from "../utils/toktime";
 import { ElMessage } from 'element-plus'
@@ -21,11 +21,13 @@ const userstore=defineStore('user',() =>{
         else{
          ElMessage.error(result.message)
         }
-    }catch(error){
-       console.log(error)
+    }catch(error:any){
+       console.log("登录错误:", error)
+       ElMessage.error("登录失败：" + (error.message || "未知错误"))
     }
    }
    const route=routes
    return {userLogin,route}
 })
 export default userstore
+
